@@ -1,0 +1,23 @@
+:root {
+  --bg-main: #111211;
+  --bg-card: #1e201d;
+  --bg-input: #252724;
+  --accent-green: #6db35b;
+  --accent-green-hover: #5ca14b;
+  --text-primary: #ffffff;
+  --text-muted: #a3a8a1;
+  --border-color: #2e312d;
+  --danger: #e05a5a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}/* You can add global styles to this file, and also import other style files */

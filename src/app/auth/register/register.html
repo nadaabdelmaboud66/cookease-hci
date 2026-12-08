@@ -1,0 +1,37 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 class="brand">Cook<span>Ease</span></h1>
+    <p class="subtitle">Create your chef account</p>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" autocomplete="off">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" formControlName="username" (input)="errorMessage.set('')" autocomplete="off" placeholder="Chef_Ahmed" />
+        @if (registerForm.get('username')?.touched && registerForm.get('username')?.invalid) {
+          <small class="error">Username is required (min 3 characters)</small>
+        }
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" (input)="errorMessage.set('')" autocomplete="off" placeholder="chef@cookease.com" />
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+          <small class="error">Please enter a valid email address</small>
+        }
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" formControlName="password" (input)="errorMessage.set('')" autocomplete="new-password" placeholder="••••••" />
+          <button type="button" class="toggle-pw" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+          <small class="error">Password is required (min 6 characters)</small>
+        }
+      </div>
+      @if (errorMessage()) { <p class="server-error">{{ errorMessage() }}</p> }
+      <button type="submit" class="btn-primary">Create Account</button>
+    </form>
+    <p class="switch-link">Already have an account? <a routerLink="/login">Sign In</a></p>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 class="brand">Cook<span>Ease</span></h1>
+    <p class="subtitle">Cook • Measure • Enjoy</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" autocomplete="off">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" (input)="errorMessage.set('')" autocomplete="off" placeholder="chef@cookease.com" />
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+          <small class="error">Please enter a valid email address</small>
+        }
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" formControlName="password" (input)="errorMessage.set('')" autocomplete="new-password" placeholder="••••••" />
+          <button type="button" class="toggle-pw" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+          <small class="error">Password is required (min 6 characters)</small>
+        }
+      </div>
+      @if (errorMessage()) { <p class="server-error">{{ errorMessage() }}</p> }
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+    <p class="switch-link">New to CookEase? <a routerLink="/register">Create Account</a></p>
+  </div>
+</div>

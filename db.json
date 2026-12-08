@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "Chef_Sara",
+      "email": "sara@cookease.com",
+      "password": "123456",
+      "avatar": "",
+      "bio": "Love quick pasta & healthy bowls"
+    },
+    {
+      "username": "nadodaa",
+      "email": "nada@gmail.com",
+      "password": "123456",
+      "id": "HrU3TVEfhg0"
+    },
+    {
+      "username": "sara",
+      "email": "sara@gmail.com",
+      "password": "1111111",
+      "id": "d8X50Aubd5Y"
+    },
+    {
+      "username": "sama",
+      "email": "sama@gmail.com",
+      "password": "12345678",
+      "id": "F7uPHjHOhP8"
+    }
+  ],
+  "recipes": [],
+  "follows": [],
+  "likes": [],
+  "comments": [],
+  "reviews": [],
+  "savedRecipes": [],
+  "mealPlans": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
