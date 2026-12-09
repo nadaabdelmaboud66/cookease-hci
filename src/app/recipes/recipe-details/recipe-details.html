@@ -1,0 +1,54 @@
+<div class="details-page">
+  <a routerLink="/feed" class="back-link">&larr; Back to recipes</a>
+
+  @if (isLoading()) {
+    <p class="state-message">Loading recipe...</p>
+  } @else if (errorMessage()) {
+    <p class="state-message error">{{ errorMessage() }}</p>
+  } @else {
+    @if (recipe(); as r) {
+      <article>
+        @if (r.image) {
+          <img class="hero" [src]="r.image" [alt]="r.title" />
+        }
+
+        <div class="tags">
+          <span class="tag">{{ r.category }}</span>
+          <span class="tag">{{ r.cuisine }}</span>
+        </div>
+        <h1>{{ r.title }}</h1>
+        <p class="description">{{ r.description }}</p>
+
+        <div class="info">
+          <div><strong>{{ r.cookTime }}</strong><span>minutes</span></div>
+          <div><strong>{{ r.servings }}</strong><span>servings</span></div>
+          <div><strong>{{ r.ingredients.length }}</strong><span>ingredients</span></div>
+        </div>
+        <p class="posted">Posted on {{ r.createdAt | date: 'mediumDate' }}</p>
+
+        <section>
+          <h2>Nutrition</h2>
+          <app-nutrition-display [nutrition]="r.nutrition" />
+        </section>
+
+        <section>
+          <h2>Ingredients</h2>
+          <ul class="ingredients">
+            @for (item of r.ingredients; track $index) {
+              <li><span class="qty">{{ item.quantity }} {{ item.unit }}</span> {{ item.name }}</li>
+            }
+          </ul>
+        </section>
+
+        <section>
+          <h2>Steps</h2>
+          <ol class="steps">
+            @for (step of r.steps; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+        </section>
+      </article>
+    }
+  }
+</div>

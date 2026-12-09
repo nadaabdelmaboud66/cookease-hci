@@ -25,14 +25,163 @@
       "email": "sama@gmail.com",
       "password": "12345678",
       "id": "F7uPHjHOhP8"
+    },
+    {
+      "username": "jury",
+      "email": "jury@go.com",
+      "password": "123456",
+      "id": "pIqGXv0yA_Y"
     }
   ],
-  "recipes": [],
+
+
+
+   "recipes": [
+    {
+      "id": "1", "authorId": "1",
+      "title": "Creamy Garlic Pasta",
+      "description": "A quick weeknight pasta with a silky garlic cream sauce.",
+      "image": "https://picsum.photos/seed/pasta/600/400",
+      "cuisine": "Italian", "category": "Dinner",
+      "cookTime": 25, "servings": 4,
+      "ingredients": [
+        {"name": "Spaghetti", "quantity": 400, "unit": "g", "category": "Pantry"},
+        {"name": "Garlic cloves", "quantity": 4, "unit": "pcs", "category": "Produce"},
+        {"name": "Heavy cream", "quantity": 250, "unit": "ml", "category": "Dairy"},
+        {"name": "Parmesan cheese", "quantity": 60, "unit": "g", "category": "Dairy"},
+        {"name": "Olive oil", "quantity": 2, "unit": "tbsp", "category": "Pantry"}
+      ],
+      "steps": [
+        "Boil the spaghetti in salted water until al dente, then drain.",
+        "Heat the olive oil and gently cook the minced garlic for one minute.",
+        "Pour in the cream and simmer for 3 minutes.",
+        "Add the pasta and parmesan, toss well, and serve hot."
+      ],
+      "nutrition": {"calories": 520, "protein": 16, "carbs": 64, "fat": 22},
+      "createdAt": "2026-11-02T10:00:00.000Z"
+    },
+    {
+      "id": "2", "authorId": "1",
+      "title": "Healthy Chicken Rice Bowl",
+      "description": "Grilled chicken over rice with fresh vegetables.",
+      "image": "https://picsum.photos/seed/chickenbowl/600/400",
+      "cuisine": "Asian", "category": "Lunch",
+      "cookTime": 35, "servings": 2,
+      "ingredients": [
+        {"name": "Chicken breast", "quantity": 300, "unit": "g", "category": "Meat"},
+        {"name": "Cooked rice", "quantity": 2, "unit": "cup", "category": "Pantry"},
+        {"name": "Cucumber", "quantity": 1, "unit": "pcs", "category": "Produce"},
+        {"name": "Carrot", "quantity": 1, "unit": "pcs", "category": "Produce"},
+        {"name": "Soy sauce", "quantity": 2, "unit": "tbsp", "category": "Pantry"}
+      ],
+      "steps": [
+        "Marinate the chicken in soy sauce for 15 minutes.",
+        "Grill the chicken for 6 minutes on each side, then slice it.",
+        "Slice the cucumber and grate the carrot.",
+        "Arrange rice, chicken and vegetables in a bowl."
+      ],
+      "nutrition": {"calories": 480, "protein": 38, "carbs": 45, "fat": 14},
+      "createdAt": "2026-11-03T12:30:00.000Z"
+    },
+    {
+      "id": "3", "authorId": "HrU3TVEfhg0",
+      "title": "Fluffy Pancakes",
+      "description": "Soft, golden pancakes for a slow weekend breakfast.",
+      "image": "https://picsum.photos/seed/pancakes/600/400",
+      "cuisine": "American", "category": "Breakfast",
+      "cookTime": 20, "servings": 4,
+      "ingredients": [
+        {"name": "Flour", "quantity": 200, "unit": "g", "category": "Pantry"},
+        {"name": "Milk", "quantity": 300, "unit": "ml", "category": "Dairy"},
+        {"name": "Eggs", "quantity": 2, "unit": "pcs", "category": "Dairy"},
+        {"name": "Sugar", "quantity": 2, "unit": "tbsp", "category": "Pantry"},
+        {"name": "Butter", "quantity": 30, "unit": "g", "category": "Dairy"}
+      ],
+      "steps": [
+        "Whisk the flour, sugar, milk and eggs into a smooth batter.",
+        "Heat a pan and brush it with a little butter.",
+        "Pour in a ladle of batter and cook until bubbles appear.",
+        "Flip and cook for one more minute, then serve."
+      ],
+      "nutrition": {"calories": 310, "protein": 9, "carbs": 42, "fat": 11},
+      "createdAt": "2026-11-04T08:15:00.000Z"
+    },
+    {
+      "id": "4", "authorId": "d8X50Aubd5Y",
+      "title": "Greek Salad",
+      "description": "A fresh, crunchy salad with feta and olives.",
+      "image": "https://picsum.photos/seed/greeksalad/600/400",
+      "cuisine": "Greek", "category": "Salad",
+      "cookTime": 10, "servings": 2,
+      "ingredients": [
+        {"name": "Tomatoes", "quantity": 3, "unit": "pcs", "category": "Produce"},
+        {"name": "Cucumber", "quantity": 1, "unit": "pcs", "category": "Produce"},
+        {"name": "Feta cheese", "quantity": 100, "unit": "g", "category": "Dairy"},
+        {"name": "Black olives", "quantity": 50, "unit": "g", "category": "Pantry"},
+        {"name": "Olive oil", "quantity": 2, "unit": "tbsp", "category": "Pantry"}
+      ],
+      "steps": [
+        "Chop the tomatoes and cucumber into chunks.",
+        "Add the olives and crumble the feta on top.",
+        "Drizzle with olive oil and serve immediately."
+      ],
+      "nutrition": {"calories": 240, "protein": 8, "carbs": 12, "fat": 18},
+      "createdAt": "2026-11-05T13:00:00.000Z"
+    },
+    {
+      "id": "5", "authorId": "F7uPHjHOhP8",
+      "title": "Lentil Soup",
+      "description": "A warming, protein-rich soup that is ready in half an hour.",
+      "image": "https://picsum.photos/seed/lentilsoup/600/400",
+      "cuisine": "Middle Eastern", "category": "Soup",
+      "cookTime": 30, "servings": 4,
+      "ingredients": [
+        {"name": "Red lentils", "quantity": 250, "unit": "g", "category": "Pantry"},
+        {"name": "Onion", "quantity": 1, "unit": "pcs", "category": "Produce"},
+        {"name": "Carrot", "quantity": 2, "unit": "pcs", "category": "Produce"},
+        {"name": "Cumin", "quantity": 1, "unit": "tsp", "category": "Spices"},
+        {"name": "Vegetable stock", "quantity": 1, "unit": "l", "category": "Pantry"}
+      ],
+      "steps": [
+        "Chop the onion and carrots and cook them in a pot for 5 minutes.",
+        "Add the lentils, cumin and stock.",
+        "Simmer for 20 minutes until the lentils are soft.",
+        "Blend until smooth and season to taste."
+      ],
+      "nutrition": {"calories": 260, "protein": 15, "carbs": 38, "fat": 5},
+      "createdAt": "2026-11-06T18:45:00.000Z"
+    },
+    {
+      "id": "6", "authorId": "1",
+      "title": "Chocolate Banana Smoothie",
+      "description": "A thick and sweet smoothie ready in five minutes.",
+      "image": "https://picsum.photos/seed/smoothie/600/400",
+      "cuisine": "Dessert", "category": "Drinks",
+      "cookTime": 5, "servings": 1,
+      "ingredients": [
+        {"name": "Banana", "quantity": 2, "unit": "pcs", "category": "Produce"},
+        {"name": "Milk", "quantity": 250, "unit": "ml", "category": "Dairy"},
+        {"name": "Cocoa powder", "quantity": 1, "unit": "tbsp", "category": "Pantry"},
+        {"name": "Honey", "quantity": 1, "unit": "tbsp", "category": "Pantry"}
+      ],
+      "steps": [
+        "Peel the bananas and break them into pieces.",
+        "Add everything to a blender.",
+        "Blend until smooth and pour into a glass."
+      ],
+      "nutrition": {"calories": 290, "protein": 8, "carbs": 52, "fat": 6},
+      "createdAt": "2026-11-07T09:00:00.000Z"
+    }
+  ],
+
+
+
   "follows": [],
   "likes": [],
   "comments": [],
   "reviews": [],
   "savedRecipes": [],
   "mealPlans": [],
+
   "$schema": "./node_modules/json-server/schema.json"
 }

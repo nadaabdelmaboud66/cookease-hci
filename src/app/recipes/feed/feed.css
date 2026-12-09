@@ -1,0 +1,8 @@
+.feed-page { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.feed-header { margin-bottom: 28px; }
+.feed-header h1 { font-size: 2rem; margin-bottom: 6px; }
+.feed-header p { color: var(--text-muted); }
+.feed-header span { color: var(--accent-green); font-weight: 600; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.state-message { text-align: center; color: var(--text-muted); padding: 60px 0; }
+.state-message.error { color: var(--danger); }
