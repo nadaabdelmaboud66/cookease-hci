@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth';
+import { RecipeService } from '../../core/services/recipe';
+import { Recipe } from '../../core/models';
+import { RecipeCardComponent } from '../recipe-card/recipe-card';
 
 @Component({
   selector: 'app-feed',
@@ -22,5 +25,5 @@ import { AuthService } from '../../core/services/auth';
   `
 })
 export class FeedComponent {
-  constructor(public authService: AuthService) {}
+  authService = inject(AuthService);
 }

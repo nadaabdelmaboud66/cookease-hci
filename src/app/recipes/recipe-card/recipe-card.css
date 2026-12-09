@@ -1,0 +1,17 @@
+:host { display: block; }
+.card {
+  display: block; height: 100%; text-decoration: none; color: inherit;
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: 18px; overflow: hidden; transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--accent-green); transform: translateY(-3px); }
+img, .no-image { width: 100%; height: 180px; object-fit: cover; display: block; }
+.no-image {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-input); color: var(--text-muted);
+}
+.body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.cuisine { font-size: 0.75rem; color: var(--accent-green); font-weight: 700; text-transform: uppercase; }
+h3 { font-size: 1.15rem; }
+.description { font-size: 0.9rem; color: var(--text-muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }

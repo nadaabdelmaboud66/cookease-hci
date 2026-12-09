@@ -1,0 +1,14 @@
+.nutrition { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.item {
+  background: var(--bg-input); border: 1px solid var(--border-color);
+  border-radius: 14px; padding: 14px 8px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.item strong { font-size: 1.5rem; color: var(--accent-green); }
+.item span { font-size: 0.8rem; color: var(--text-muted); }
+.item small { font-size: 0.8rem; color: var(--text-primary); margin-top: 4px; }
+.note { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); }
+
+@media (max-width: 500px) {
+  .nutrition { grid-template-columns: repeat(2, 1fr); }
+}
