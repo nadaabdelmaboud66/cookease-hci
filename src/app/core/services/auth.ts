@@ -1,18 +1,18 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, map, switchMap, tap, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, map } from 'rxjs';
 import { Router } from '@angular/router';
 import { User } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private http = inject(HttpClient);
-  private router = inject(Router);
   private apiUrl = 'http://localhost:3000/users';
   private storageKey = 'cookease_user';
 
   private currentUserSubject = new BehaviorSubject<User | null>(this.getStoredUser());
   currentUser$ = this.currentUserSubject.asObservable();
+
+  constructor(private http: HttpClient, private router: Router) {}
 
   get currentUserValue(): User | null {
     return this.currentUserSubject.value;
@@ -29,19 +29,29 @@ export class AuthService {
     this.currentUserSubject.next(safeUser);
   }
 
- register(userData: User): Observable<User> {
-    return this.http.get<User[]>(this.apiUrl).pipe(
-      switchMap((users) => {
-        const exists = users.some(
-          (u) => u.email.toLowerCase() === userData.email.toLowerCase()
-        );
-        if (exists) {
-          return throwError(() => new Error('Email is already registered'));
-        }
-        return this.http.post<User>(this.apiUrl, userData);
-      }),
-      tap((createdUser) => this.setSession(createdUser))
-    );
+  register(userData: User): Observable<User> {
+    return new Observable((observer) => {
+      this.http.get<User[]>(this.apiUrl).subscribe({
+        next: (users) => {
+          const exists = users.some(
+            (u) => u.email.toLowerCase() === userData.email.toLowerCase()
+          );
+          if (exists) {
+            observer.error(new Error('Email is already registered'));
+            return;
+          }
+          this.http.post<User>(this.apiUrl, userData).subscribe({
+            next: (createdUser) => {
+              this.setSession(createdUser);
+              observer.next(createdUser);
+              observer.complete();
+            },
+            error: (err) => observer.error(err)
+          });
+        },
+        error: (err) => observer.error(err)
+      });
+    });
   }
 
   login(email: string, password: string): Observable<User> {
@@ -55,9 +65,9 @@ export class AuthService {
         if (!found) {
           throw new Error('Incorrect email or password');
         }
+        this.setSession(found);
         return found;
-      }),
-      tap((user) => this.setSession(user))
+      })
     );
   }
 

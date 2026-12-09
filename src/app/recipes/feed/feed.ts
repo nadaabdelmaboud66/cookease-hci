@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth';
 
@@ -22,5 +22,5 @@ import { AuthService } from '../../core/services/auth';
   `
 })
 export class FeedComponent {
-  authService = inject(AuthService);
+  constructor(public authService: AuthService) {}
 }
