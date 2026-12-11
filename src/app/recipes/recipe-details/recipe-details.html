@@ -26,6 +26,17 @@
         </div>
         <p class="posted">Posted on {{ r.createdAt | date: 'mediumDate' }}</p>
 
+        @if (canManageRecipe(r)) {
+          <div class="recipe-actions">
+            <a [routerLink]="['/recipes', r.id, 'edit']" class="edit-btn">Edit Recipe</a>
+            <button type="button" class="delete-btn"
+              [disabled]="isDeleting()"
+              (click)="deleteRecipe(r)">
+              {{ isDeleting() ? 'Deleting...' : 'Delete Recipe' }}
+            </button>
+          </div>
+        }
+
         <section>
           <h2>Nutrition</h2>
           <app-nutrition-display [nutrition]="r.nutrition" />

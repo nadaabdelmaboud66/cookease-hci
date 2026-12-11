@@ -16,4 +16,16 @@ export class RecipeService {
   getRecipeById(id: string): Observable<Recipe> {
     return this.http.get<Recipe>(this.apiUrl + '/' + id);
   }
+
+  createRecipe(recipe: Omit<Recipe, 'id'>): Observable<Recipe> {
+    return this.http.post<Recipe>(this.apiUrl, recipe);
+  }
+
+  updateRecipe(id: string, recipe: Recipe): Observable<Recipe> {
+    return this.http.patch<Recipe>(this.apiUrl + '/' + id, recipe);
+  }
+
+  deleteRecipe(id: string): Observable<void> {
+    return this.http.delete<void>(this.apiUrl + '/' + id);
+  }
 }

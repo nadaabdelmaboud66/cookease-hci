@@ -1,0 +1,170 @@
+<div class="form-page">
+  <div class="form-header">
+    <div>
+      <p class="eyebrow">{{ isEditMode ? 'Update your recipe' : 'Share a new recipe' }}</p>
+      <h1>{{ isEditMode ? 'Edit Recipe' : 'Add Recipe' }}</h1>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <p class="state-message">Loading recipe...</p>
+  } @else {
+    <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()" novalidate>
+      @if (serverError()) {
+        <p class="server-error">{{ serverError() }}</p>
+      }
+
+      <section class="form-section">
+        <h2>Basic Information</h2>
+
+        <div class="field">
+          <label for="title">Recipe title</label>
+          <input id="title" type="text" formControlName="title" placeholder="Creamy Garlic Pasta" />
+          @if (recipeForm.get('title')?.touched && recipeForm.get('title')?.invalid) {
+            <small class="error">Title must contain at least 3 characters.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" formControlName="description"
+            placeholder="Describe your recipe..."></textarea>
+          @if (recipeForm.get('description')?.touched && recipeForm.get('description')?.invalid) {
+            <small class="error">Description must contain at least 10 characters.</small>
+          }
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="cuisine">Cuisine</label>
+            <input id="cuisine" type="text" formControlName="cuisine" placeholder="Italian" />
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" formControlName="category">
+              <option value="">Select a category</option>
+              @for (category of recipeCategories; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cookTime">Cook time (minutes)</label>
+            <input id="cookTime" type="number" min="1" formControlName="cookTime" />
+          </div>
+          <div class="field">
+            <label for="servings">Servings</label>
+            <input id="servings" type="number" min="1" formControlName="servings" />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Recipe Image</h2>
+        <div class="image-layout">
+          <div class="field">
+            <label for="recipe-image">Upload image</label>
+            <input id="recipe-image" type="file" accept="image/*" (change)="onImageSelected($event)" />
+            <small>Maximum size: 2 MB</small>
+            @if (imageError()) {
+              <small class="error">{{ imageError() }}</small>
+            }
+          </div>
+
+          @if (imagePreview()) {
+            <div class="image-preview">
+              <img [src]="imagePreview()" alt="Recipe preview" />
+              <button type="button" class="remove-image" (click)="removeImage()">Remove image</button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading">
+          <h2>Ingredients</h2>
+          <button type="button" class="add-btn" (click)="addIngredient()">+ Add Ingredient</button>
+        </div>
+
+        <div formArrayName="ingredients" class="dynamic-list">
+          @for (ingredient of ingredients.controls; track $index) {
+            <div [formGroupName]="$index" class="ingredient-row">
+              <div class="field">
+                <label>Ingredient</label>
+                <input type="text" formControlName="name" placeholder="Name" />
+              </div>
+              <div class="field">
+                <label>Quantity</label>
+                <input type="number" min="0" formControlName="quantity" placeholder="0" />
+              </div>
+              <div class="field">
+                <label>Unit</label>
+                <input type="text" formControlName="unit" placeholder="g" />
+              </div>
+              <div class="field">
+                <label>Category</label>
+                <select formControlName="category">
+                  <option value="">Select a category</option>
+                  @for (category of ingredientCategories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                  }
+                </select>
+              </div>
+              <button type="button" class="remove-btn"
+                [disabled]="ingredients.length === 1"
+                (click)="removeIngredient($index)">Remove</button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading">
+          <h2>Steps</h2>
+          <button type="button" class="add-btn" (click)="addStep()">+ Add Step</button>
+        </div>
+
+        <div formArrayName="steps" class="dynamic-list">
+          @for (step of steps.controls; track $index) {
+            <div class="step-row">
+              <span class="step-number">{{ $index + 1 }}</span>
+              <input type="text" [formControlName]="$index" placeholder="Describe this step..." />
+              <button type="button" class="remove-btn"
+                [disabled]="steps.length === 1"
+                (click)="removeStep($index)">Remove</button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="form-section" formGroupName="nutrition">
+        <h2>Nutrition</h2>
+        <div class="field-grid nutrition-grid">
+          <div class="field">
+            <label>Calories</label>
+            <input type="number" min="0" formControlName="calories" />
+          </div>
+          <div class="field">
+            <label>Protein (g)</label>
+            <input type="number" min="0" formControlName="protein" />
+          </div>
+          <div class="field">
+            <label>Carbs (g)</label>
+            <input type="number" min="0" formControlName="carbs" />
+          </div>
+          <div class="field">
+            <label>Fat (g)</label>
+            <input type="number" min="0" formControlName="fat" />
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+        <button type="submit" class="submit-btn" [disabled]="isSaving()">
+          {{ isSaving() ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Recipe') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

@@ -1,10 +1,11 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { RecipeService } from '../../core/services/recipe';
 import { Recipe } from '../../core/models';
 import { NutritionDisplayComponent } from '../nutrition-display/nutrition-display';
+import { AuthService } from '../../core/services/auth';
 
 @Component({
   selector: 'app-recipe-details',
@@ -17,9 +18,15 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
   recipe = signal<Recipe | null>(null);
   isLoading = signal(true);
   errorMessage = signal('');
+  isDeleting = signal(false);
   paramsSub!: Subscription;
 
-  constructor(private route: ActivatedRoute, private recipeService: RecipeService) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private recipeService: RecipeService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit() {
     this.paramsSub = this.route.params.subscribe((params) => {
@@ -45,5 +52,27 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.paramsSub.unsubscribe();
+  }
+
+  canManageRecipe(recipe: Recipe): boolean {
+    return recipe.authorId === this.authService.currentUserValue?.id;
+  }
+
+  deleteRecipe(recipe: Recipe): void {
+    if (!recipe.id || !this.canManageRecipe(recipe)) {
+      return;
+    }
+    if (!confirm('Are you sure you want to delete this recipe?')) {
+      return;
+    }
+
+    this.isDeleting.set(true);
+    this.recipeService.deleteRecipe(recipe.id).subscribe({
+      next: () => this.router.navigate(['/feed']),
+      error: () => {
+        this.isDeleting.set(false);
+        this.errorMessage.set('Could not delete the recipe.');
+      }
+    });
   }
 }
