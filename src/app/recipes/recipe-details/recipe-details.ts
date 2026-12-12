@@ -6,11 +6,14 @@ import { RecipeService } from '../../core/services/recipe';
 import { Recipe } from '../../core/models';
 import { NutritionDisplayComponent } from '../nutrition-display/nutrition-display';
 import { AuthService } from '../../core/services/auth';
+import { LikeButtonComponent } from '../../social/like-button/like-button';
+import { CommentsComponent } from '../../social/comments/comments';
+import { FollowButtonComponent } from '../../social/follow-button/follow-button';
 
 @Component({
   selector: 'app-recipe-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, NutritionDisplayComponent],
+  imports: [CommonModule, RouterLink, NutritionDisplayComponent , LikeButtonComponent ,CommentsComponent, FollowButtonComponent],
   templateUrl: './recipe-details.html',
   styleUrl: './recipe-details.css'
 })

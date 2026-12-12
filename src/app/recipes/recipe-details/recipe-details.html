@@ -25,6 +25,17 @@
           <div><strong>{{ r.ingredients.length }}</strong><span>ingredients</span></div>
         </div>
         <p class="posted">Posted on {{ r.createdAt | date: 'mediumDate' }}</p>
+        <div class="follow-section">
+            <span>Recipe Author</span>
+            <app-follow-button [userId]="r.authorId" />
+        </div>
+
+        <div class="social-row">
+             <app-like-button [recipeId]="r.id!" />
+        </div>
+        <app-comments [recipeId]="r.id!" />
+
+
 
         @if (canManageRecipe(r)) {
           <div class="recipe-actions">

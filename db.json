@@ -392,9 +392,39 @@
       "id": "vIaBQZtBQOM"
     }
   ],
-  "follows": [],
-  "likes": [],
-  "comments": [],
+  "follows": [
+    {
+      "followerId": "pIqGXv0yA_Y",
+      "followingId": "1",
+      "id": "_5JWs5jB0Vs"
+    }
+  ],
+  "likes": [
+    {
+      "recipeId": "5",
+      "userId": "d8X50Aubd5Y",
+      "id": "kLqHm0q9oMk"
+    },
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "d8X50Aubd5Y",
+      "id": "5JJiaptm050"
+    },
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "F7uPHjHOhP8",
+      "id": "nlU3PMX_I4g"
+    }
+  ],
+  "comments": [
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "F7uPHjHOhP8",
+      "text": "woooow",
+      "createdAt": "2026-12-12T20:39:14.022Z",
+      "id": "WFd4bwDXwfw"
+    }
+  ],
   "reviews": [],
   "savedRecipes": [],
   "mealPlans": [],

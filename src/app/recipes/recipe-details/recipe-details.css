@@ -41,3 +41,12 @@ section { margin-top: 32px; }
 .delete-btn:disabled { opacity: 0.65; cursor: wait; }
 .state-message { text-align: center; color: var(--text-muted); padding: 60px 0; }
 .state-message.error { color: var(--danger); }
+.social-row {
+  margin-top: 14px;
+}
+.follow-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}

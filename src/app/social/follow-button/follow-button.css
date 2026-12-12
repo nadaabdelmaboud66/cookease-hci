@@ -1,0 +1,8 @@
+.follow-btn {
+  background: var(--accent-green); color: #111211; border: 1px solid var(--accent-green);
+  padding: 6px 16px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.85rem;
+}
+.follow-btn:hover { background: var(--accent-green-hover); }
+.follow-btn.following { background: transparent; color: var(--accent-green); }
+.follow-btn.following:hover { color: var(--danger); border-color: var(--danger); }
+.follow-btn:disabled { opacity: 0.6; cursor: wait; }

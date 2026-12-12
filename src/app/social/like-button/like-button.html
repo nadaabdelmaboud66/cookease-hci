@@ -1,0 +1,4 @@
+<button type="button" class="like-btn" [class.liked]="myLike()" [disabled]="isBusy()" (click)="toggle()">
+  <span class="heart">{{ myLike() ? '♥' : '♡' }}</span>
+  <span>{{ count() }} {{ count() === 1 ? 'Like' : 'Likes' }}</span>
+</button>
