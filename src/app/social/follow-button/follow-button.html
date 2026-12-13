@@ -1,5 +1,5 @@
 @if (!isSelf) {
-  <button type="button" class="follow-btn" [class.following]="follow()" [disabled]="isBusy()" (click)="toggle()">
-    {{ follow() ? 'Following' : 'Follow' }}
+  <button type="button" class="follow-btn" [class.following]="follow" [disabled]="isBusy" (click)="toggle()">
+    {{ follow ? 'Following' : 'Follow' }}
   </button>
 }

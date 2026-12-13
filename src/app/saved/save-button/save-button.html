@@ -1,0 +1,4 @@
+<button type="button" [ngClass]="{ saved: (saved$ | async) }" [disabled]="busy$ | async" [attr.aria-pressed]="!!(saved$ | async)" (click)="toggle()">
+  {{ (saved$ | async) ? '★ Saved · Remove' : '☆ Save Recipe' }}
+</button>
+@if (error$ | async; as error) { <p class="error">{{ error }}</p> }

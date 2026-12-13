@@ -1,0 +1,22 @@
+<div class="page">
+  <h1>Saved Recipes</h1><p class="muted">Your favorite recipes, all in one place.</p>
+  @if (error$ | async; as error) { <p class="error" role="alert">{{ error }}</p> }
+  @if (loading$ | async) { <p class="message">Loading saved recipes...</p> }
+  @else {
+    @if (entries$ | async; as entries) {
+    @if (entries.length === 0 && !(error$ | async)) {
+      <p class="message">You haven't saved any recipes yet. <a routerLink="/feed">Discover recipes</a></p>
+    } @else {
+      <div class="grid">
+        @for (entry of entries; track entry.record.id) {
+          <div class="entry">
+            @if (entry.recipe; as recipe) { <app-recipe-card [recipe]="recipe" /> }
+            @else { <p class="message">This recipe is no longer available.</p> }
+            <button type="button" [disabled]="removing$ | async" (click)="remove(entry.record)">Remove from saved</button>
+          </div>
+        }
+      </div>
+    }
+    }
+  }
+</div>

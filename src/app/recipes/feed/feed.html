@@ -4,15 +4,20 @@
     <p>Welcome back, <span>{{ userName }}</span>. Find something delicious to cook today.</p>
   </header>
 
-  @if (isLoading()) {
+  <app-search-bar [cuisines]="cuisines" (filtersChange)="onFiltersChange($event)" />
+
+  @if (isLoading) {
     <p class="state-message">Loading recipes...</p>
-  } @else if (errorMessage()) {
-    <p class="state-message error">{{ errorMessage() }}</p>
-  } @else if (recipes().length === 0) {
+  } @else if (errorMessage) {
+    <p class="state-message error">{{ errorMessage }}</p>
+  } @else if (recipes.length === 0) {
     <p class="state-message">No recipes yet. Be the first to add one!</p>
+  } @else if (filteredRecipes.length === 0) {
+    <p class="state-message">No matching recipes. Try clearing the filters.</p>
   } @else {
+    <p class="result-count">{{ filteredRecipes.length }} recipes found</p>
     <div class="recipe-grid">
-      @for (recipe of recipes(); track recipe.id) {
+      @for (recipe of filteredRecipes; track recipe.id) {
         <app-recipe-card [recipe]="recipe" />
       }
     </div>

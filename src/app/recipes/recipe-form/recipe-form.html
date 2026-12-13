@@ -6,12 +6,12 @@
     </div>
   </div>
 
-  @if (isLoading()) {
+  @if (isLoading) {
     <p class="state-message">Loading recipe...</p>
   } @else {
     <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()" novalidate>
-      @if (serverError()) {
-        <p class="server-error">{{ serverError() }}</p>
+      @if (serverError) {
+        <p class="server-error">{{ serverError }}</p>
       }
 
       <section class="form-section">
@@ -66,14 +66,14 @@
             <label for="recipe-image">Upload image</label>
             <input id="recipe-image" type="file" accept="image/*" (change)="onImageSelected($event)" />
             <small>Maximum size: 2 MB</small>
-            @if (imageError()) {
-              <small class="error">{{ imageError() }}</small>
+            @if (imageError) {
+              <small class="error">{{ imageError }}</small>
             }
           </div>
 
-          @if (imagePreview()) {
+          @if (imagePreview) {
             <div class="image-preview">
-              <img [src]="imagePreview()" alt="Recipe preview" />
+              <img [src]="imagePreview" alt="Recipe preview" />
               <button type="button" class="remove-image" (click)="removeImage()">Remove image</button>
             </div>
           }
@@ -161,8 +161,8 @@
 
       <div class="form-actions">
         <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
-        <button type="submit" class="submit-btn" [disabled]="isSaving()">
-          {{ isSaving() ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Recipe') }}
+        <button type="submit" class="submit-btn" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Create Recipe') }}
         </button>
       </div>
     </form>

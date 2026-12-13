@@ -1,9 +1,10 @@
-import { Component, Input, OnChanges, signal, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, OnChanges } from '@angular/core';
 import { SocialService } from '../../core/services/social';
 import { AuthService } from '../../core/services/auth';
 import { Like } from '../../core/models';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-like-button',
   standalone: true,
   templateUrl: './like-button.html',
@@ -12,11 +13,11 @@ import { Like } from '../../core/models';
 export class LikeButtonComponent implements OnChanges {
   @Input({ required: true }) recipeId!: string;
 
-  likes = signal<Like[]>([]);
-  isBusy = signal(false);
+  likes: Like[] = [];
+  isBusy: boolean = false;
 
-  count = computed(() => this.likes().length);
-  myLike = computed(() => this.likes().find((l) => l.userId === this.userId) ?? null);
+  count(): number { return this.likes.length; }
+  myLike(): Like | null { return this.likes.find((l) => l.userId === this.userId) ?? null; }
 
   constructor(private social: SocialService, private auth: AuthService) {}
 
@@ -25,29 +26,29 @@ export class LikeButtonComponent implements OnChanges {
   }
 
   ngOnChanges() {
-    this.social.getLikes(this.recipeId).subscribe((list) => this.likes.set(list));
+    this.social.getLikes(this.recipeId).subscribe((list) => { this.likes = list; });
   }
 
   toggle() {
-    if (this.isBusy() || !this.userId) return;
-    this.isBusy.set(true);
+    if (this.isBusy || !this.userId) return;
+    this.isBusy = true;
     const existing = this.myLike();
 
     if (existing?.id) {
       this.social.unlike(existing.id).subscribe({
         next: () => {
-          this.likes.update((list) => list.filter((l) => l.id !== existing.id));
-          this.isBusy.set(false);
+          this.likes = this.likes.filter((l) => l.id !== existing.id);
+          this.isBusy = false;
         },
-        error: () => this.isBusy.set(false)
+        error: () => { this.isBusy = false; }
       });
     } else {
       this.social.like(this.recipeId, this.userId).subscribe({
         next: (created) => {
-          this.likes.update((list) => [...list, created]);
-          this.isBusy.set(false);
+          this.likes = [...this.likes, created];
+          this.isBusy = false;
         },
-        error: () => this.isBusy.set(false)
+        error: () => { this.isBusy = false; }
       });
     }
   }

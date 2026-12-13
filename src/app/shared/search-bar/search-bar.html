@@ -1,0 +1,13 @@
+<form class="filters" (ngSubmit)="apply()">
+  <label>Search recipes<input name="query" [(ngModel)]="query" placeholder="Recipe name or description" /></label>
+  <label>Cuisine<select name="cuisine" [(ngModel)]="cuisine">
+    <option value="">All cuisines</option>
+    @for (item of cuisines; track item) { <option [value]="item">{{ item }}</option> }
+  </select></label>
+  <label>Ingredient<input name="ingredient" [(ngModel)]="ingredient" placeholder="e.g. garlic" /></label>
+  <label>Cooking time<select name="maxTime" [(ngModel)]="maxTime">
+    <option [ngValue]="null">Any time</option><option [ngValue]="15">15 min or less</option>
+    <option [ngValue]="30">30 min or less</option><option [ngValue]="60">60 min or less</option>
+  </select></label>
+  <div class="actions"><button type="submit">Search</button><button type="button" class="secondary" (click)="clear()">Clear</button></div>
+</form>
