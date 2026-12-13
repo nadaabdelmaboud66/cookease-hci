@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -9,19 +9,22 @@ import { AuthService } from '../../core/services/auth';
 import { LikeButtonComponent } from '../../social/like-button/like-button';
 import { CommentsComponent } from '../../social/comments/comments';
 import { FollowButtonComponent } from '../../social/follow-button/follow-button';
+import { SaveButtonComponent } from '../../saved/save-button/save-button';
+import { ReviewsComponent } from '../../social/reviews/reviews';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-recipe-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, NutritionDisplayComponent , LikeButtonComponent ,CommentsComponent, FollowButtonComponent],
+  imports: [CommonModule, RouterLink, NutritionDisplayComponent , LikeButtonComponent ,CommentsComponent, FollowButtonComponent, SaveButtonComponent, ReviewsComponent],
   templateUrl: './recipe-details.html',
   styleUrl: './recipe-details.css'
 })
 export class RecipeDetailsComponent implements OnInit, OnDestroy {
-  recipe = signal<Recipe | null>(null);
-  isLoading = signal(true);
-  errorMessage = signal('');
-  isDeleting = signal(false);
+  recipe: Recipe | null = null;
+  isLoading: boolean = true;
+  errorMessage: string = '';
+  isDeleting: boolean = false;
   paramsSub!: Subscription;
 
   constructor(
@@ -38,17 +41,17 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
   }
 
   loadRecipe(id: string) {
-    this.isLoading.set(true);
-    this.errorMessage.set('');
+    this.isLoading = true;
+    this.errorMessage = '';
     this.recipeService.getRecipeById(id).subscribe({
       next: (data) => {
-        this.recipe.set(data);
-        this.isLoading.set(false);
+        this.recipe = data;
+        this.isLoading = false;
       },
       error: () => {
-        this.recipe.set(null);
-        this.errorMessage.set('Recipe not found, or the server is not running.');
-        this.isLoading.set(false);
+        this.recipe = null;
+        this.errorMessage = 'Recipe not found, or the server is not running.';
+        this.isLoading = false;
       }
     });
   }
@@ -69,12 +72,12 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.isDeleting.set(true);
+    this.isDeleting = true;
     this.recipeService.deleteRecipe(recipe.id).subscribe({
       next: () => this.router.navigate(['/feed']),
       error: () => {
-        this.isDeleting.set(false);
-        this.errorMessage.set('Could not delete the recipe.');
+        this.isDeleting = false;
+        this.errorMessage = 'Could not delete the recipe.';
       }
     });
   }

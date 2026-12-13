@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnDestroy, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -15,6 +15,7 @@ import { RecipeService } from '../../core/services/recipe';
 import { Ingredient, Recipe } from '../../core/models';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-recipe-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
@@ -50,11 +51,11 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
     'Beverages'
   ];
   isEditMode = false;
-  isSaving = signal(false);
-  isLoading = signal(false);
-  serverError = signal('');
-  imageError = signal('');
-  imagePreview = signal('');
+  isSaving: boolean = false;
+  isLoading: boolean = false;
+  serverError: string = '';
+  imageError: string = '';
+  imagePreview: string = '';
   private recipeId: string | null = null;
   private existingRecipe: Recipe | null = null;
   private routeSubscription?: Subscription;
@@ -147,18 +148,18 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
-    this.imageError.set('');
+    this.imageError = '';
 
     if (!file) {
       return;
     }
     if (!file.type.startsWith('image/')) {
-      this.imageError.set('Please select a valid image file.');
+      this.imageError = 'Please select a valid image file.';
       input.value = '';
       return;
     }
     if (file.size > 2 * 1024 * 1024) {
-      this.imageError.set('Image size must be less than 2 MB.');
+      this.imageError = 'Image size must be less than 2 MB.';
       input.value = '';
       return;
     }
@@ -166,31 +167,31 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
     const reader = new FileReader();
     reader.onload = () => {
       const result = reader.result as string;
-      this.imagePreview.set(result);
+      this.imagePreview = result;
       this.recipeForm.patchValue({ image: result });
     };
     reader.readAsDataURL(file);
   }
 
   removeImage(): void {
-    this.imagePreview.set('');
+    this.imagePreview = '';
     this.recipeForm.patchValue({ image: '' });
   }
 
   onSubmit(): void {
-    this.serverError.set('');
+    this.serverError = '';
     if (this.recipeForm.invalid) {
       this.recipeForm.markAllAsTouched();
       return;
     }
 
-    this.isSaving.set(true);
+    this.isSaving = true;
     const formValue = this.recipeForm.value;
 
     if (this.isEditMode && this.recipeId) {
       if (!this.existingRecipe) {
-        this.isSaving.set(false);
-        this.serverError.set('Recipe could not be loaded.');
+        this.isSaving = false;
+        this.serverError = 'Recipe could not be loaded.';
         return;
       }
 
@@ -210,8 +211,8 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
 
     const currentUserId = this.authService.currentUserValue?.id;
     if (!currentUserId) {
-      this.isSaving.set(false);
-      this.serverError.set('You must be logged in to create a recipe.');
+      this.isSaving = false;
+      this.serverError = 'You must be logged in to create a recipe.';
       return;
     }
 
@@ -238,13 +239,13 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
   }
 
   private loadRecipe(id: string): void {
-    this.isLoading.set(true);
-    this.serverError.set('');
+    this.isLoading = true;
+    this.serverError = '';
     this.recipeService.getRecipeById(id).subscribe({
       next: (recipe) => {
         if (recipe.authorId !== this.authService.currentUserValue?.id) {
-          this.isLoading.set(false);
-          this.serverError.set('You can only edit your own recipes.');
+          this.isLoading = false;
+          this.serverError = 'You can only edit your own recipes.';
           return;
         }
         this.existingRecipe = recipe;
@@ -258,7 +259,7 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
           category: recipe.category,
           nutrition: recipe.nutrition
         });
-        this.imagePreview.set(recipe.image || '');
+        this.imagePreview = recipe.image || '';
 
         this.ingredients.clear();
         recipe.ingredients.forEach((ingredient) =>
@@ -273,17 +274,17 @@ export class RecipeFormComponent implements OnInit, OnDestroy {
         if (this.steps.length === 0) {
           this.steps.push(this.createStepControl());
         }
-        this.isLoading.set(false);
+        this.isLoading = false;
       },
       error: () => {
-        this.isLoading.set(false);
-        this.serverError.set('Recipe not found or the server is not running.');
+        this.isLoading = false;
+        this.serverError = 'Recipe not found or the server is not running.';
       }
     });
   }
 
   private saveError(message: string): void {
-    this.isSaving.set(false);
-    this.serverError.set(message);
+    this.isSaving = false;
+    this.serverError = message;
   }
 }

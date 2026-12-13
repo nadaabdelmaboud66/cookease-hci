@@ -50,3 +50,10 @@ export interface MealPlan {
   days: { [day: string]: DayMeals };
   checkedItems: string[];
 }
+
+export interface RecipeFilters {
+  query: string;
+  cuisine: string;
+  ingredient: string;
+  maxTime: number | null;
+}

@@ -1,0 +1,4 @@
+.filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:14px; padding:18px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:16px; margin-bottom:24px; align-items:end; }
+label { display:flex; flex-direction:column; gap:6px; color:var(--text-muted); font-size:.85rem; }
+input,select { width:100%; min-width:0; background:var(--bg-input); color:var(--text-primary); border:1px solid var(--border-color); border-radius:8px; padding:10px; }
+.actions { display:flex; gap:8px; } button { cursor:pointer; border:1px solid var(--accent-green); border-radius:8px; background:var(--accent-green); color:var(--bg-main); padding:10px; font-weight:600; } .secondary { background:transparent; color:var(--accent-green); }

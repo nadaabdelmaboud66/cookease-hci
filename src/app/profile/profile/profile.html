@@ -1,0 +1,56 @@
+<div class="page">
+  <a routerLink="/feed" class="back">← Back to recipes</a>
+  @if (error$ | async; as error) { <p class="error" role="alert">{{ error }}</p> }
+  @if (loading$ | async) { <p class="muted">Loading profile...</p> }
+  @else {
+    @if (user$ | async; as user) {
+    <header class="profile-card">
+      @if (user.avatar) { <img class="avatar" [src]="user.avatar" [alt]="user.username" /> }
+      @else { <div class="avatar placeholder">{{ user.username.charAt(0) | uppercase }}</div> }
+      <div class="info"><h1>{{ user.username }}</h1><p>{{ user.bio || 'No bio yet.' }}</p>
+        @if (isOwnProfile) { <p class="muted">{{ user.email }}</p><button type="button" (click)="startEdit(user)">Edit profile</button> }
+        @else { <app-follow-button [userId]="userId" (followChanged)="loadConnections()" /> }
+      </div>
+    </header>
+    @if (editing && isOwnProfile) {
+      <form class="edit-form" [formGroup]="editForm" (ngSubmit)="saveProfile()">
+        <h2>Edit profile</h2>
+        <label>Username<input formControlName="username" maxlength="40" /></label>
+        <label>Bio<textarea formControlName="bio" rows="3" maxlength="300"></textarea></label>
+        <label>Avatar URL<input formControlName="avatar" placeholder="https://... (optional)" /></label>
+        @if (editForm.touched && editForm.invalid) { <p class="error">Use a username of 2–40 characters and a valid HTTP or HTTPS image URL.</p> }
+        <div class="edit-actions"><button type="submit" [disabled]="editForm.invalid || (saving$ | async)">Save changes</button>
+          <button type="button" [disabled]="saving$ | async" (click)="editing = false">Cancel</button></div>
+      </form>
+    }
+    @if (socialLoading$ | async) {
+      @if (!(error$ | async)) { <p class="muted">Loading connections...</p> }
+    } @else {
+      @if (users$ | async; as users) {
+      <div class="connections">
+        @if (followers$ | async; as followers) {
+          <section><h2>Followers ({{ followers.length }})</h2>
+            @for (id of followers; track id) { <a [routerLink]="['/profile', id]">{{ username(id, users) }}</a> }
+            @if (!followers.length) { <p class="muted">No followers yet.</p> }
+          </section>
+        }
+        @if (following$ | async; as following) {
+          <section><h2>Following ({{ following.length }})</h2>
+            @for (id of following; track id) { <a [routerLink]="['/profile', id]">{{ username(id, users) }}</a> }
+            @if (!following.length) { <p class="muted">Not following anyone yet.</p> }
+          </section>
+        }
+      </div>
+      }
+    }
+    @if (recipesLoading$ | async) { <p class="muted">Loading recipes...</p> }
+    @else {
+      @if (recipes$ | async; as recipes) {
+      <h2 class="recipes-heading">{{ isOwnProfile ? 'My Recipes' : 'Recipes' }} ({{ recipes.length }})</h2>
+      @if (!recipes.length) { <p class="muted">No recipes posted yet.</p> }
+      <div class="grid">@for (recipe of recipes; track recipe.id) { <app-recipe-card [recipe]="recipe" /> }</div>
+      }
+    }
+    }
+  }
+</div>

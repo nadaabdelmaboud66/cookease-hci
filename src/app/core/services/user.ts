@@ -13,6 +13,10 @@ export class UserService {
     return this.http.get<User[]>(this.apiUrl);
   }
 
+  updateProfile(id: string, username: string, bio: string, avatar: string): Observable<User> {
+    return this.http.patch<User>(this.apiUrl + '/' + id, { username, bio, avatar });
+  }
+
   getUserById(id: string): Observable<User> {
     return this.http.get<User>(this.apiUrl + '/' + id);
   }

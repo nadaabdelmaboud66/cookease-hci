@@ -31,6 +31,14 @@
       "email": "jury@go.com",
       "password": "123456",
       "id": "pIqGXv0yA_Y"
+    },
+    {
+      "username": "yaso",
+      "email": "yass@gmail.com",
+      "password": "123456",
+      "id": "U5yFlQU7SjM",
+      "bio": "",
+      "avatar": ""
     }
   ],
   "recipes": [
@@ -397,6 +405,11 @@
       "followerId": "pIqGXv0yA_Y",
       "followingId": "1",
       "id": "_5JWs5jB0Vs"
+    },
+    {
+      "followerId": "U5yFlQU7SjM",
+      "followingId": "1",
+      "id": "aXs4fJmqUZI"
     }
   ],
   "likes": [
@@ -414,6 +427,11 @@
       "recipeId": "vIaBQZtBQOM",
       "userId": "F7uPHjHOhP8",
       "id": "nlU3PMX_I4g"
+    },
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "U5yFlQU7SjM",
+      "id": "Z-q0tSGUQQ8"
     }
   ],
   "comments": [
@@ -425,8 +443,23 @@
       "id": "WFd4bwDXwfw"
     }
   ],
-  "reviews": [],
-  "savedRecipes": [],
+  "reviews": [
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "U5yFlQU7SjM",
+      "rating": 5,
+      "text": "great",
+      "createdAt": "2026-12-13T17:10:41.572Z",
+      "id": "JD8e0QafiNw"
+    }
+  ],
+  "savedRecipes": [
+    {
+      "userId": "U5yFlQU7SjM",
+      "recipeId": "vIaBQZtBQOM",
+      "id": "pXuSE2LR9_U"
+    }
+  ],
   "mealPlans": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

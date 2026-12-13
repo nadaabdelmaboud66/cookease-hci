@@ -1,6 +1,5 @@
-import { Component, Input, OnChanges, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, OnChanges } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { forkJoin } from 'rxjs';
 import { SocialService } from '../../core/services/social';
 import { UserService } from '../../core/services/user';
 import { AuthService } from '../../core/services/auth';
@@ -8,6 +7,7 @@ import { Comment } from '../../core/models';
 import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-comments',
   standalone: true,
   imports: [ReactiveFormsModule, TimeAgoPipe],
@@ -17,10 +17,10 @@ import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 export class CommentsComponent implements OnChanges {
   @Input({ required: true }) recipeId!: string;
 
-  comments = signal<Comment[]>([]);
-  names = signal<Record<string, string>>({});
-  isSending = signal(false);
-  errorMessage = signal('');
+  comments: Comment[] = [];
+  names: Record<string, string> = {};
+  isSending: boolean = false;
+  errorMessage: string = '';
   form: FormGroup;
 
   constructor(
@@ -39,17 +39,19 @@ export class CommentsComponent implements OnChanges {
   }
 
   ngOnChanges() {
-    forkJoin({
-      comments: this.social.getComments(this.recipeId),
-      users: this.users.getUsers()
-    }).subscribe({
-      next: ({ comments, users }) => {
-        const map: Record<string, string> = {};
-        users.forEach((u) => { if (u.id) map[u.id] = u.username; });
-        this.names.set(map);
-        this.comments.set(comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+    this.social.getComments(this.recipeId).subscribe({
+      next: (comments) => {
+        this.users.getUsers().subscribe({
+          next: (users) => {
+            const map: Record<string, string> = {};
+            users.forEach((u) => { if (u.id) map[u.id] = u.username; });
+            this.names = map;
+            this.comments = comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          },
+          error: () => { this.errorMessage = 'Could not load comments.'; }
+        });
       },
-      error: () => this.errorMessage.set('Could not load comments.')
+      error: () => { this.errorMessage = 'Could not load comments.'; }
     });
   }
 
@@ -64,18 +66,18 @@ export class CommentsComponent implements OnChanges {
       this.form.markAllAsTouched();
       return;
     }
-    this.isSending.set(true);
-    this.errorMessage.set('');
+    this.isSending = true;
+    this.errorMessage = '';
     this.social.addComment(this.recipeId, user.id, value).subscribe({
       next: (created) => {
-        this.names.update((m) => ({ ...m, [user.id!]: user.username }));
-        this.comments.update((list) => [created, ...list]);
+        this.names = ({ ...this.names, [user.id!]: user.username });
+        this.comments = [created, ...this.comments];
         this.form.reset({ text: '' });
-        this.isSending.set(false);
+        this.isSending = false;
       },
       error: () => {
-        this.errorMessage.set('Could not post your comment.');
-        this.isSending.set(false);
+        this.errorMessage = 'Could not post your comment.';
+        this.isSending = false;
       }
     });
   }
@@ -83,8 +85,8 @@ export class CommentsComponent implements OnChanges {
   remove(c: Comment) {
     if (!c.id || !this.isMine(c)) return;
     this.social.deleteComment(c.id).subscribe({
-      next: () => this.comments.update((list) => list.filter((x) => x.id !== c.id)),
-      error: () => this.errorMessage.set('Could not delete the comment.')
+      next: () => { this.comments = this.comments.filter((x) => x.id !== c.id); },
+      error: () => { this.errorMessage = 'Could not delete the comment.'; }
     });
   }
 }

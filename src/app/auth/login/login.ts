@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-login',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -12,7 +13,7 @@ import { AuthService } from '../../core/services/auth';
   styleUrl: '../auth.css'
 })
 export class LoginComponent {
-  errorMessage = signal('');
+  errorMessage: string = '';
   showPassword = false;
   loginForm: FormGroup;
 
@@ -28,7 +29,7 @@ export class LoginComponent {
   }
 
   onSubmit(): void {
-    this.errorMessage.set('');
+    this.errorMessage = '';
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -36,7 +37,7 @@ export class LoginComponent {
     const { email, password } = this.loginForm.value;
     this.authService.login(email, password).subscribe({
       next: () => this.router.navigate(['/feed']),
-      error: (err) => this.errorMessage.set(err.message)
+      error: (err) => { this.errorMessage = err.message; }
     });
   }
 }
