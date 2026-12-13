@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, OnChanges } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, OnInit } from '@angular/core';
 import { SocialService } from '../../core/services/social';
 import { AuthService } from '../../core/services/auth';
 import { Like } from '../../core/models';
@@ -10,7 +10,7 @@ import { Like } from '../../core/models';
   templateUrl: './like-button.html',
   styleUrl: './like-button.css'
 })
-export class LikeButtonComponent implements OnChanges {
+export class LikeButtonComponent implements OnInit {
   @Input({ required: true }) recipeId!: string;
 
   likes: Like[] = [];
@@ -25,7 +25,7 @@ export class LikeButtonComponent implements OnChanges {
     return this.auth.currentUserValue?.id ?? '';
   }
 
-  ngOnChanges() {
+  ngOnInit() {
     this.social.getLikes(this.recipeId).subscribe((list) => { this.likes = list; });
   }
 

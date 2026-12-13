@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
 import { SavedRecipeService } from '../../core/services/saved-recipe';
@@ -7,14 +7,14 @@ import { SavedRecipe } from '../../core/models';
 
 @Component({ selector:'app-save-button', standalone:true, imports:[CommonModule],
   templateUrl:'./save-button.html', styleUrl:'./save-button.css' })
-export class SaveButtonComponent implements OnChanges {
+export class SaveButtonComponent implements OnInit {
   @Input() recipeId = '';
   saved$ = new BehaviorSubject<SavedRecipe | null>(null);
   busy$ = new BehaviorSubject<boolean>(true);
   error$ = new BehaviorSubject<string>('');
   constructor(private saved: SavedRecipeService, private auth: AuthService) {}
 
-  ngOnChanges(): void {
+  ngOnInit(): void {
     const userId = this.auth.currentUserValue?.id;
     const recipeId = this.recipeId;
     this.saved$.next(null); this.error$.next(''); this.busy$.next(true);

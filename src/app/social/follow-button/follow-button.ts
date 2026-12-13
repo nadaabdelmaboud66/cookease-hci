@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { SocialService } from '../../core/services/social';
 import { AuthService } from '../../core/services/auth';
 import { Follow } from '../../core/models';
@@ -10,7 +10,7 @@ import { Follow } from '../../core/models';
   templateUrl: './follow-button.html',
   styleUrl: './follow-button.css'
 })
-export class FollowButtonComponent implements OnChanges {
+export class FollowButtonComponent implements OnInit {
   /** The user who can be followed (e.g. the recipe author). */
   @Input({ required: true }) userId!: string;
 
@@ -29,7 +29,7 @@ export class FollowButtonComponent implements OnChanges {
     return !this.currentUserId || this.currentUserId === this.userId;
   }
 
-  ngOnChanges() {
+  ngOnInit() {
     this.follow = null;
     if (this.isSelf) { this.isBusy = false; return; }
     const id = this.userId;
