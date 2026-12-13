@@ -42,7 +42,7 @@ export class RecipeService {
   }
 
   updateRecipe(id: string, recipe: Recipe): Observable<Recipe> {
-    return this.http.patch<Recipe>(this.apiUrl + '/' + id, recipe);
+    return this.http.put<Recipe>(this.apiUrl + '/' + id, recipe);
   }
 
   deleteRecipe(id: string): Observable<void> {

@@ -39,6 +39,12 @@
       "id": "U5yFlQU7SjM",
       "bio": "",
       "avatar": ""
+    },
+    {
+      "username": "uuu",
+      "email": "uuu@uuu.com",
+      "password": "123456",
+      "id": "xSX6GPFlzhY"
     }
   ],
   "recipes": [
@@ -451,6 +457,14 @@
       "text": "great",
       "createdAt": "2026-12-13T17:10:41.572Z",
       "id": "JD8e0QafiNw"
+    },
+    {
+      "recipeId": "vIaBQZtBQOM",
+      "userId": "xSX6GPFlzhY",
+      "rating": 4,
+      "text": "hi",
+      "createdAt": "2026-12-13T22:07:29.506Z",
+      "id": "J243veup8dU"
     }
   ],
   "savedRecipes": [

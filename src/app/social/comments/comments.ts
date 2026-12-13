@@ -1,20 +1,20 @@
-import { Component, ChangeDetectionStrategy, Input, OnChanges } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SocialService } from '../../core/services/social';
 import { UserService } from '../../core/services/user';
 import { AuthService } from '../../core/services/auth';
 import { Comment } from '../../core/models';
-import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
+import { CommonModule } from '@angular/common';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-comments',
   standalone: true,
-  imports: [ReactiveFormsModule, TimeAgoPipe],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './comments.html',
   styleUrl: './comments.css'
 })
-export class CommentsComponent implements OnChanges {
+export class CommentsComponent implements OnInit {
   @Input({ required: true }) recipeId!: string;
 
   comments: Comment[] = [];
@@ -38,7 +38,7 @@ export class CommentsComponent implements OnChanges {
     return this.form.get('text')!;
   }
 
-  ngOnChanges() {
+  ngOnInit() {
     this.social.getComments(this.recipeId).subscribe({
       next: (comments) => {
         this.users.getUsers().subscribe({

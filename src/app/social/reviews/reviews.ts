@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject } from 'rxjs';
@@ -9,7 +9,7 @@ import { Review, User } from '../../core/models';
 
 @Component({ selector:'app-reviews', standalone:true, imports:[CommonModule, ReactiveFormsModule],
   templateUrl:'./reviews.html', styleUrl:'./reviews.css' })
-export class ReviewsComponent implements OnChanges {
+export class ReviewsComponent implements OnInit {
   @Input() recipeId = '';
   reviews$ = new BehaviorSubject<Review[]>([]);
   users$ = new BehaviorSubject<User[]>([]);
@@ -25,7 +25,7 @@ export class ReviewsComponent implements OnChanges {
       text: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(300)]]
     });
   }
-  ngOnChanges(): void {
+  ngOnInit(): void {
     const id = this.recipeId;
     this.loading$.next(true); this.error$.next(''); this.busy$.next(false);
     this.reviews$.next([]); this.form.reset({rating:0, text:''});
