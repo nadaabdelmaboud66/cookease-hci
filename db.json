@@ -45,6 +45,12 @@
       "email": "uuu@uuu.com",
       "password": "123456",
       "id": "xSX6GPFlzhY"
+    },
+    {
+      "username": "nada",
+      "email": "chef@cookease.com",
+      "password": "123456",
+      "id": "7el0hiJYywk"
     }
   ],
   "recipes": [
@@ -472,8 +478,170 @@
       "userId": "U5yFlQU7SjM",
       "recipeId": "vIaBQZtBQOM",
       "id": "pXuSE2LR9_U"
+    },
+    {
+      "userId": "7el0hiJYywk",
+      "recipeId": "vIaBQZtBQOM",
+      "id": "8fhyVn_vk6I"
     }
   ],
-  "mealPlans": [],
+  "mealPlans": [
+    {
+      "userId": "7el0hiJYywk",
+      "weekStart": "2026-12-07",
+      "days": {
+        "2026-12-07": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-08": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-09": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-10": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-11": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-12": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-13": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        }
+      },
+      "checkedItems": [],
+      "id": "C4xMS0T9CaQ"
+    },
+    {
+      "userId": "7el0hiJYywk",
+      "weekStart": "2026-12-14",
+      "days": {
+        "2026-12-14": {
+          "breakfast": [
+            "5"
+          ],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-15": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-16": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-17": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-18": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-19": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-20": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        }
+      },
+      "checkedItems": [
+        "[\"milk\",\"ml\",\"dairy\"]",
+        "[\"chicken breast\",\"g\",\"meat\"]",
+        "[\"cooked rice\",\"cup\",\"pantry\"]"
+      ],
+      "id": "8ro6GdiTaJw"
+    },
+    {
+      "userId": "7el0hiJYywk",
+      "weekStart": "2026-12-21",
+      "days": {
+        "2026-12-21": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-22": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-23": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-24": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-25": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-26": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        },
+        "2026-12-27": {
+          "breakfast": [],
+          "lunch": [],
+          "dinner": [],
+          "snacks": []
+        }
+      },
+      "checkedItems": [],
+      "id": "txY1Ca6oLII"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

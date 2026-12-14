@@ -1,0 +1,71 @@
+<main class="shopping-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Everything for your planned meals</p>
+      <h1>Shopping list</h1>
+      <p class="muted">Ingredients from this week's recipes, combined where possible.</p>
+    </div>
+    <a class="action-link" routerLink="/planner">← Back to planner</a>
+  </header>
+
+  <nav class="week-navigation" aria-label="Choose a week">
+    <button type="button" class="icon-button" aria-label="Previous week" [disabled]="isLoading || isSaving" (click)="changeWeek(-7)">←</button>
+    <div class="week-title">
+      <h2>{{ weekLabel }}</h2>
+      <button type="button" class="today-button" [disabled]="isLoading || isSaving" (click)="goToCurrentWeek()">This week</button>
+    </div>
+    <button type="button" class="icon-button" aria-label="Next week" [disabled]="isLoading || isSaving" (click)="changeWeek(7)">→</button>
+  </nav>
+
+  @if (errorMessage) {
+    <p class="notice error" role="alert">{{ errorMessage }}</p>
+  }
+  @if (statusMessage) {
+    <p class="notice success" role="status">{{ statusMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <p class="empty-state">Preparing your shopping list...</p>
+  } @else if (!plan) {
+    <section class="empty-state">
+      <h2>No meals planned for this week yet</h2>
+      <p>Add recipes to your weekly planner and your shopping list will be ready here.</p>
+      <a class="primary-link" routerLink="/planner">Plan your meals</a>
+    </section>
+  } @else if (items.length === 0) {
+    <section class="empty-state">
+      <h2>Your list is empty</h2>
+      <p>Plan a recipe with ingredients to build your shopping list.</p>
+      <a class="primary-link" routerLink="/planner">Add meals to your plan</a>
+    </section>
+  } @else {
+    <section class="list-summary" aria-live="polite">
+      <span>{{ uncheckedCount }} items left</span>
+      <span>{{ checkedCount }} checked</span>
+    </section>
+
+    @for (category of categories; track category) {
+      <section class="category-section">
+        <h2>{{ category }}</h2>
+        <ul class="shopping-items">
+          @for (item of getItemsForCategory(category); track item.key) {
+            <li [class.checked]="isChecked(item)">
+              <label>
+                <input
+                  type="checkbox"
+                  [checked]="isChecked(item)"
+                  [disabled]="isSaving"
+                  (change)="toggleItem(item)" />
+                <span class="item-name">{{ item.name }}</span>
+                <span class="quantity">{{ item.quantity | number:'1.0-2' }} {{ item.unit }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @if (isSaving) {
+      <p class="saving-note" role="status">Saving your list...</p>
+    }
+  }
+</main>
