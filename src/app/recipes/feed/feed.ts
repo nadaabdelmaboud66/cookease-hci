@@ -1,21 +1,38 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
 import { AuthService } from '../../core/services/auth';
 import { RecipeService } from '../../core/services/recipe';
-import { Recipe } from '../../core/models';
+import { Recipe, RecipeFilters } from '../../core/models';
+import { SearchBarComponent } from '../../shared/search-bar/search-bar';
 import { RecipeCardComponent } from '../recipe-card/recipe-card';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-feed',
   standalone: true,
-  imports: [RecipeCardComponent],
+  imports: [RecipeCardComponent, SearchBarComponent],
   templateUrl: './feed.html',
   styleUrl: './feed.css'
 })
 export class FeedComponent implements OnInit {
-  recipes = signal<Recipe[]>([]);
-  isLoading = signal(true);
-  errorMessage = signal('');
+  recipes: Recipe[] = [];
+  isLoading: boolean = true;
+  errorMessage: string = '';
   userName = '';
+  filters: RecipeFilters = { query: '', cuisine: '', ingredient: '', maxTime: null };
+
+  get cuisines(): string[] {
+    const cuisines: string[] = [];
+    for (const recipe of this.recipes) {
+      if (!cuisines.includes(recipe.cuisine)) cuisines.push(recipe.cuisine);
+    }
+    return cuisines.sort();
+  }
+  get filteredRecipes(): Recipe[] {
+    return this.recipeService.filterRecipes(this.recipes, this.filters);
+  }
+  onFiltersChange(filters: RecipeFilters): void {
+    this.filters = filters;
+  }
 
   constructor(private recipeService: RecipeService, private authService: AuthService) {}
 
@@ -24,12 +41,12 @@ export class FeedComponent implements OnInit {
 
     this.recipeService.getRecipes().subscribe({
       next: (data) => {
-        this.recipes.set(data.reverse());
-        this.isLoading.set(false);
+        this.recipes = data.reverse();
+        this.isLoading = false;
       },
       error: () => {
-        this.errorMessage.set('Could not load recipes. Make sure the server is running (npm run server).');
-        this.isLoading.set(false);
+        this.errorMessage = 'Could not load recipes. Make sure the server is running (npm run server).';
+        this.isLoading = false;
       }
     });
   }

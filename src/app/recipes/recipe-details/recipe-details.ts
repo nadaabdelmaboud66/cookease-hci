@@ -1,25 +1,38 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { RecipeService } from '../../core/services/recipe';
 import { Recipe } from '../../core/models';
 import { NutritionDisplayComponent } from '../nutrition-display/nutrition-display';
+import { AuthService } from '../../core/services/auth';
+import { LikeButtonComponent } from '../../social/like-button/like-button';
+import { CommentsComponent } from '../../social/comments/comments';
+import { FollowButtonComponent } from '../../social/follow-button/follow-button';
+import { SaveButtonComponent } from '../../saved/save-button/save-button';
+import { ReviewsComponent } from '../../social/reviews/reviews';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-recipe-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, NutritionDisplayComponent],
+  imports: [CommonModule, RouterLink, NutritionDisplayComponent , LikeButtonComponent ,CommentsComponent, FollowButtonComponent, SaveButtonComponent, ReviewsComponent],
   templateUrl: './recipe-details.html',
   styleUrl: './recipe-details.css'
 })
 export class RecipeDetailsComponent implements OnInit, OnDestroy {
-  recipe = signal<Recipe | null>(null);
-  isLoading = signal(true);
-  errorMessage = signal('');
+  recipe: Recipe | null = null;
+  isLoading: boolean = true;
+  errorMessage: string = '';
+  isDeleting: boolean = false;
   paramsSub!: Subscription;
 
-  constructor(private route: ActivatedRoute, private recipeService: RecipeService) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private recipeService: RecipeService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit() {
     this.paramsSub = this.route.params.subscribe((params) => {
@@ -28,22 +41,44 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
   }
 
   loadRecipe(id: string) {
-    this.isLoading.set(true);
-    this.errorMessage.set('');
+    this.isLoading = true;
+    this.errorMessage = '';
     this.recipeService.getRecipeById(id).subscribe({
       next: (data) => {
-        this.recipe.set(data);
-        this.isLoading.set(false);
+        this.recipe = data;
+        this.isLoading = false;
       },
       error: () => {
-        this.recipe.set(null);
-        this.errorMessage.set('Recipe not found, or the server is not running.');
-        this.isLoading.set(false);
+        this.recipe = null;
+        this.errorMessage = 'Recipe not found, or the server is not running.';
+        this.isLoading = false;
       }
     });
   }
 
   ngOnDestroy() {
     this.paramsSub.unsubscribe();
+  }
+
+  canManageRecipe(recipe: Recipe): boolean {
+    return recipe.authorId === this.authService.currentUserValue?.id;
+  }
+
+  deleteRecipe(recipe: Recipe): void {
+    if (!recipe.id || !this.canManageRecipe(recipe)) {
+      return;
+    }
+    if (!confirm('Are you sure you want to delete this recipe?')) {
+      return;
+    }
+
+    this.isDeleting = true;
+    this.recipeService.deleteRecipe(recipe.id).subscribe({
+      next: () => this.router.navigate(['/feed']),
+      error: () => {
+        this.isDeleting = false;
+        this.errorMessage = 'Could not delete the recipe.';
+      }
+    });
   }
 }

@@ -28,5 +28,27 @@ section { margin-top: 32px; }
 }
 .qty { color: var(--accent-green); font-weight: 700; margin-right: 6px; }
 .steps { padding-left: 22px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; }
+.recipe-actions { display: flex; gap: 10px; margin-top: 18px; }
+.edit-btn, .delete-btn {
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.edit-btn { background: transparent; border: 1px solid var(--accent-green); color: var(--accent-green); }
+.delete-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+.delete-btn:disabled { opacity: 0.65; cursor: wait; }
 .state-message { text-align: center; color: var(--text-muted); padding: 60px 0; }
 .state-message.error { color: var(--danger); }
+.social-row {
+  margin-top: 14px;
+}
+.follow-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.social-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }

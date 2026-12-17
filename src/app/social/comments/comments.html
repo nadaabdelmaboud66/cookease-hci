@@ -1,0 +1,33 @@
+<h2>Comments ({{ comments.length }})</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="comment-form">
+  <textarea formControlName="text" rows="2" placeholder="Write a comment..."></textarea>
+  <button type="submit" [disabled]="form.invalid || isSending">
+    {{ isSending ? 'Posting...' : 'Post' }}
+  </button>
+</form>
+@if (text.touched && text.invalid) {
+  <p class="error">
+    @if (text.errors?.['required']) { Comment can't be empty. }
+    @else if (text.errors?.['minlength']) { Comment must be at least 2 characters. }
+    @else if (text.errors?.['maxlength']) { Comment can't exceed 300 characters. }
+  </p>
+}
+@if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
+
+<ul class="comment-list">
+  @for (c of comments; track c.id) {
+    <li>
+      <div class="head">
+        <strong>{{ names[c.userId] || 'Unknown user' }}</strong>
+        <span class="time">{{c.createdAt|date:'short'}}</span>
+        @if (isMine(c)) {
+          <button type="button" class="delete" (click)="remove(c)">Delete</button>
+        }
+      </div>
+      <p>{{ c.text }}</p>
+    </li>
+  } @empty {
+    <li class="empty">No comments yet. Be the first!</li>
+  }
+</ul>

@@ -88,6 +88,10 @@ export class AuthService {
     });
   }
 
+  refreshProfile(user: User): void {
+    if (user.id && user.id === this.currentUserValue?.id) this.setSession(user);
+  }
+
   logout(): void {
     localStorage.removeItem(this.storageKey);
     this.currentUserSubject.next(null);

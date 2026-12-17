@@ -1,12 +1,12 @@
 <div class="details-page">
   <a routerLink="/feed" class="back-link">&larr; Back to recipes</a>
 
-  @if (isLoading()) {
+  @if (isLoading) {
     <p class="state-message">Loading recipe...</p>
-  } @else if (errorMessage()) {
-    <p class="state-message error">{{ errorMessage() }}</p>
+  } @else if (errorMessage) {
+    <p class="state-message error">{{ errorMessage }}</p>
   } @else {
-    @if (recipe(); as r) {
+    @if (recipe; as r) {
       <article>
         @if (r.image) {
           <img class="hero" [src]="r.image" [alt]="r.title" />
@@ -25,6 +25,29 @@
           <div><strong>{{ r.ingredients.length }}</strong><span>ingredients</span></div>
         </div>
         <p class="posted">Posted on {{ r.createdAt | date: 'mediumDate' }}</p>
+        <div class="follow-section">
+            <a class="back-link" [routerLink]="['/profile', r.authorId]">View Recipe Author</a>
+            <app-follow-button [userId]="r.authorId" />
+        </div>
+
+        <div class="social-row">
+             <app-like-button [recipeId]="r.id!" />
+             <app-save-button [recipeId]="r.id!" />
+        </div>
+        <app-comments [recipeId]="r.id!" />
+
+
+
+        @if (canManageRecipe(r)) {
+          <div class="recipe-actions">
+            <a [routerLink]="['/recipes', r.id, 'edit']" class="edit-btn">Edit Recipe</a>
+            <button type="button" class="delete-btn"
+              [disabled]="isDeleting"
+              (click)="deleteRecipe(r)">
+              {{ isDeleting ? 'Deleting...' : 'Delete Recipe' }}
+            </button>
+          </div>
+        }
 
         <section>
           <h2>Nutrition</h2>
@@ -48,6 +71,7 @@
             }
           </ol>
         </section>
+        <app-reviews [recipeId]="r.id!" />
       </article>
     }
   }
