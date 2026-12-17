@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { User } from '../models';
 
@@ -29,6 +29,13 @@ export class AuthService {
     this.currentUserSubject.next(safeUser);
   }
 
+  private async hashPassword(password: string): Promise<string> {
+    const data = new TextEncoder().encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
   register(userData: User): Observable<User> {
     return new Observable((observer) => {
       this.http.get<User[]>(this.apiUrl).subscribe({
@@ -40,13 +47,16 @@ export class AuthService {
             observer.error(new Error('Email is already registered'));
             return;
           }
-          this.http.post<User>(this.apiUrl, userData).subscribe({
-            next: (createdUser) => {
-              this.setSession(createdUser);
-              observer.next(createdUser);
-              observer.complete();
-            },
-            error: (err) => observer.error(err)
+          this.hashPassword(userData.password || '').then((hashedPassword) => {
+            const userToSave: User = { ...userData, password: hashedPassword };
+            this.http.post<User>(this.apiUrl, userToSave).subscribe({
+              next: (createdUser) => {
+                this.setSession(createdUser);
+                observer.next(createdUser);
+                observer.complete();
+              },
+              error: (err) => observer.error(err)
+            });
           });
         },
         error: (err) => observer.error(err)
@@ -55,20 +65,27 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<User> {
-    return this.http.get<User[]>(this.apiUrl).pipe(
-      map((users) => {
-        const found = users.find(
-          (u) =>
-            u.email.toLowerCase() === email.trim().toLowerCase() &&
-            u.password === password
-        );
-        if (!found) {
-          throw new Error('Incorrect email or password');
-        }
-        this.setSession(found);
-        return found;
-      })
-    );
+    return new Observable((observer) => {
+      this.http.get<User[]>(this.apiUrl).subscribe({
+        next: (users) => {
+          this.hashPassword(password).then((hashedPassword) => {
+            const found = users.find(
+              (u) =>
+                u.email.toLowerCase() === email.trim().toLowerCase() &&
+                u.password === hashedPassword
+            );
+            if (!found) {
+              observer.error(new Error('Incorrect email or password'));
+              return;
+            }
+            this.setSession(found);
+            observer.next(found);
+            observer.complete();
+          });
+        },
+        error: (err) => observer.error(err)
+      });
+    });
   }
 
   logout(): void {
