@@ -1,0 +1,88 @@
+<main class="planner-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Make the week easier</p>
+      <h1>Weekly meal planner</h1>
+      <p class="muted">Plan your meals ahead and keep your week on track.</p>
+    </div>
+    <a class="action-link" routerLink="/shopping-list">View shopping list <span aria-hidden="true">→</span></a>
+  </header>
+
+  <nav class="week-navigation" aria-label="Choose a week">
+    <button type="button" class="icon-button" aria-label="Previous week" [disabled]="isLoading || isSaving" (click)="changeWeek(-7)">←</button>
+    <div class="week-title">
+      <h2>{{ weekLabel }}</h2>
+      <button type="button" class="today-button" [disabled]="isLoading || isSaving" (click)="goToCurrentWeek()">Today</button>
+    </div>
+    <button type="button" class="icon-button" aria-label="Next week" [disabled]="isLoading || isSaving" (click)="changeWeek(7)">→</button>
+  </nav>
+
+  @if (errorMessage) {
+    <p class="notice error" role="alert">{{ errorMessage }}</p>
+  }
+  @if (statusMessage) {
+    <p class="notice success" role="status">{{ statusMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <p class="empty-state">Loading your weekly plan...</p>
+  } @else if (plan) {
+    <div class="planner-grid">
+      @for (day of days; track day) {
+        <article class="day-card" [class.today]="day === today">
+          <header class="day-heading">
+            <h2>{{ formatDayName(day) }}</h2>
+            <span>{{ formatDayDate(day) }}</span>
+          </header>
+
+          @for (meal of mealTypes; track meal.key) {
+            <section class="meal-slot">
+              <h3>{{ meal.label }}</h3>
+              <ul class="planned-meals">
+                @for (recipeId of plan.days[day][meal.key]; track recipeId) {
+                  <li>
+                    @if (findRecipe(recipeId); as recipe) {
+                      <a [routerLink]="['/recipes', recipe.id]">{{ recipe.title }}</a>
+                    } @else {
+                      <span class="missing-recipe">Recipe unavailable</span>
+                    }
+                    <button
+                      type="button"
+                      class="remove-button"
+                      [attr.aria-label]="'Remove meal from ' + meal.label"
+                      [disabled]="isSaving"
+                      (click)="removeRecipe(day, meal.key, recipeId)">×</button>
+                  </li>
+                } @empty {
+                  <li class="slot-empty">Nothing planned</li>
+                }
+              </ul>
+
+              <div class="add-meal">
+                <select
+                  [name]="getSlotKey(day, meal.key)"
+                  [value]="selectedRecipeIds[getSlotKey(day, meal.key)] || ''"
+                  [disabled]="isSaving || recipes.length === 0"
+                  [attr.aria-label]="'Choose a recipe for ' + meal.label + ' on ' + formatDayName(day)"
+                  (change)="onRecipeSelected(getSlotKey(day, meal.key), $event)">
+                  <option value="">Choose a recipe</option>
+                  @for (recipe of recipes; track recipe.id) {
+                    <option [value]="recipe.id">{{ recipe.title }}</option>
+                  }
+                </select>
+                <button
+                  type="button"
+                  class="add-button"
+                  [disabled]="isSaving || !canAddRecipe(day, meal.key)"
+                  (click)="addRecipe(day, meal.key)">Add</button>
+              </div>
+            </section>
+          }
+        </article>
+      }
+    </div>
+    @if (isSaving) {
+      <p class="saving-note" role="status">Saving your changes...</p>
+    }
+  }
+</main>

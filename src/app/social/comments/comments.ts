@@ -1,20 +1,20 @@
-import { Component, ChangeDetectionStrategy, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, ChangeDetectionStrategy, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SocialService } from '../../core/services/social';
 import { UserService } from '../../core/services/user';
 import { AuthService } from '../../core/services/auth';
 import { Comment } from '../../core/models';
 import { CommonModule } from '@angular/common';
+import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-comments',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TimeAgoPipe],
   templateUrl: './comments.html',
   styleUrl: './comments.css'
 })
-export class CommentsComponent implements OnInit {
+export class CommentsComponent implements OnInit, OnChanges {
   @Input({ required: true }) recipeId!: string;
 
   comments: Comment[] = [];
@@ -38,22 +38,44 @@ export class CommentsComponent implements OnInit {
     return this.form.get('text')!;
   }
 
-  ngOnInit() {
-    this.social.getComments(this.recipeId).subscribe({
-      next: (comments) => {
-        this.users.getUsers().subscribe({
-          next: (users) => {
-            const map: Record<string, string> = {};
-            users.forEach((u) => { if (u.id) map[u.id] = u.username; });
-            this.names = map;
-            this.comments = comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-          },
-          error: () => { this.errorMessage = 'Could not load comments.'; }
-        });
-      },
-      error: () => { this.errorMessage = 'Could not load comments.'; }
-    });
+ ngOnChanges(changes: SimpleChanges): void {
+  if (changes['recipeId'] && !changes['recipeId'].firstChange) {
+    this.ngOnInit();
   }
+}
+
+ngOnInit(): void {
+  this.comments = [];
+  this.errorMessage = '';
+
+  const id = this.recipeId;
+
+  this.social.getComments(id).subscribe({
+    next: (comments) => {
+      if (id !== this.recipeId) return;
+
+      this.users.getUsers().subscribe({
+        next: (users) => {
+          const map: Record<string, string> = {};
+          users.forEach((u) => {
+            if (u.id) map[u.id] = u.username;
+          });
+
+          this.names = map;
+          this.comments = comments.sort(
+            (a, b) => b.createdAt.localeCompare(a.createdAt)
+          );
+        },
+        error: () => {
+          this.errorMessage = 'Could not load comments.';
+        }
+      });
+    },
+    error: () => {
+      this.errorMessage = 'Could not load comments.';
+    }
+  });
+}
 
   isMine(c: Comment): boolean {
     return c.userId === this.auth.currentUserValue?.id;

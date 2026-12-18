@@ -33,18 +33,10 @@
       "id": "pIqGXv0yA_Y"
     },
     {
-      "username": "yaso",
-      "email": "yass@gmail.com",
-      "password": "123456",
-      "id": "U5yFlQU7SjM",
-      "bio": "",
-      "avatar": ""
-    },
-    {
-      "username": "uuu",
-      "email": "uuu@uuu.com",
-      "password": "123456",
-      "id": "xSX6GPFlzhY"
+      "username": "ahmed",
+      "email": "ahmed@gmail.com",
+      "password": "261e87847b237c4202104b9fdb9aea7c2b903c75461af947df0f2c4c78b7d1c9",
+      "id": "enyY_Yr4hR8"
     }
   ],
   "recipes": [
@@ -59,36 +51,11 @@
       "cookTime": 25,
       "servings": 4,
       "ingredients": [
-        {
-          "name": "Spaghetti",
-          "quantity": 400,
-          "unit": "g",
-          "category": "Pantry"
-        },
-        {
-          "name": "Garlic cloves",
-          "quantity": 4,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Heavy cream",
-          "quantity": 250,
-          "unit": "ml",
-          "category": "Dairy"
-        },
-        {
-          "name": "Parmesan cheese",
-          "quantity": 60,
-          "unit": "g",
-          "category": "Dairy"
-        },
-        {
-          "name": "Olive oil",
-          "quantity": 2,
-          "unit": "tbsp",
-          "category": "Pantry"
-        }
+        { "name": "Spaghetti", "quantity": 400, "unit": "g", "category": "Pantry" },
+        { "name": "Garlic cloves", "quantity": 4, "unit": "pcs", "category": "Produce" },
+        { "name": "Heavy cream", "quantity": 250, "unit": "ml", "category": "Dairy" },
+        { "name": "Parmesan cheese", "quantity": 60, "unit": "g", "category": "Dairy" },
+        { "name": "Olive oil", "quantity": 2, "unit": "tbsp", "category": "Pantry" }
       ],
       "steps": [
         "Boil the spaghetti in salted water until al dente, then drain.",
@@ -96,12 +63,7 @@
         "Pour in the cream and simmer for 3 minutes.",
         "Add the pasta and parmesan, toss well, and serve hot."
       ],
-      "nutrition": {
-        "calories": 520,
-        "protein": 16,
-        "carbs": 64,
-        "fat": 22
-      },
+      "nutrition": { "calories": 520, "protein": 16, "carbs": 64, "fat": 22 },
       "createdAt": "2026-11-02T10:00:00.000Z"
     },
     {
@@ -115,36 +77,11 @@
       "cookTime": 35,
       "servings": 2,
       "ingredients": [
-        {
-          "name": "Chicken breast",
-          "quantity": 300,
-          "unit": "g",
-          "category": "Meat"
-        },
-        {
-          "name": "Cooked rice",
-          "quantity": 2,
-          "unit": "cup",
-          "category": "Pantry"
-        },
-        {
-          "name": "Cucumber",
-          "quantity": 1,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Carrot",
-          "quantity": 1,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Soy sauce",
-          "quantity": 2,
-          "unit": "tbsp",
-          "category": "Pantry"
-        }
+        { "name": "Chicken breast", "quantity": 300, "unit": "g", "category": "Meat" },
+        { "name": "Cooked rice", "quantity": 2, "unit": "cup", "category": "Pantry" },
+        { "name": "Cucumber", "quantity": 1, "unit": "pcs", "category": "Produce" },
+        { "name": "Carrot", "quantity": 1, "unit": "pcs", "category": "Produce" },
+        { "name": "Soy sauce", "quantity": 2, "unit": "tbsp", "category": "Pantry" }
       ],
       "steps": [
         "Marinate the chicken in soy sauce for 15 minutes.",
@@ -152,12 +89,7 @@
         "Slice the cucumber and grate the carrot.",
         "Arrange rice, chicken and vegetables in a bowl."
       ],
-      "nutrition": {
-        "calories": 480,
-        "protein": 38,
-        "carbs": 45,
-        "fat": 14
-      },
+      "nutrition": { "calories": 480, "protein": 38, "carbs": 45, "fat": 14 },
       "createdAt": "2026-11-03T12:30:00.000Z"
     },
     {
@@ -171,36 +103,11 @@
       "cookTime": 20,
       "servings": 4,
       "ingredients": [
-        {
-          "name": "Flour",
-          "quantity": 200,
-          "unit": "g",
-          "category": "Pantry"
-        },
-        {
-          "name": "Milk",
-          "quantity": 300,
-          "unit": "ml",
-          "category": "Dairy"
-        },
-        {
-          "name": "Eggs",
-          "quantity": 2,
-          "unit": "pcs",
-          "category": "Dairy"
-        },
-        {
-          "name": "Sugar",
-          "quantity": 2,
-          "unit": "tbsp",
-          "category": "Pantry"
-        },
-        {
-          "name": "Butter",
-          "quantity": 30,
-          "unit": "g",
-          "category": "Dairy"
-        }
+        { "name": "Flour", "quantity": 200, "unit": "g", "category": "Pantry" },
+        { "name": "Milk", "quantity": 300, "unit": "ml", "category": "Dairy" },
+        { "name": "Eggs", "quantity": 2, "unit": "pcs", "category": "Dairy" },
+        { "name": "Sugar", "quantity": 2, "unit": "tbsp", "category": "Pantry" },
+        { "name": "Butter", "quantity": 30, "unit": "g", "category": "Dairy" }
       ],
       "steps": [
         "Whisk the flour, sugar, milk and eggs into a smooth batter.",
@@ -208,12 +115,7 @@
         "Pour in a ladle of batter and cook until bubbles appear.",
         "Flip and cook for one more minute, then serve."
       ],
-      "nutrition": {
-        "calories": 310,
-        "protein": 9,
-        "carbs": 42,
-        "fat": 11
-      },
+      "nutrition": { "calories": 310, "protein": 9, "carbs": 42, "fat": 11 },
       "createdAt": "2026-11-04T08:15:00.000Z"
     },
     {
@@ -227,48 +129,18 @@
       "cookTime": 10,
       "servings": 2,
       "ingredients": [
-        {
-          "name": "Tomatoes",
-          "quantity": 3,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Cucumber",
-          "quantity": 1,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Feta cheese",
-          "quantity": 100,
-          "unit": "g",
-          "category": "Dairy"
-        },
-        {
-          "name": "Black olives",
-          "quantity": 50,
-          "unit": "g",
-          "category": "Pantry"
-        },
-        {
-          "name": "Olive oil",
-          "quantity": 2,
-          "unit": "tbsp",
-          "category": "Pantry"
-        }
+        { "name": "Tomatoes", "quantity": 3, "unit": "pcs", "category": "Produce" },
+        { "name": "Cucumber", "quantity": 1, "unit": "pcs", "category": "Produce" },
+        { "name": "Feta cheese", "quantity": 100, "unit": "g", "category": "Dairy" },
+        { "name": "Black olives", "quantity": 50, "unit": "g", "category": "Pantry" },
+        { "name": "Olive oil", "quantity": 2, "unit": "tbsp", "category": "Pantry" }
       ],
       "steps": [
         "Chop the tomatoes and cucumber into chunks.",
         "Add the olives and crumble the feta on top.",
         "Drizzle with olive oil and serve immediately."
       ],
-      "nutrition": {
-        "calories": 240,
-        "protein": 8,
-        "carbs": 12,
-        "fat": 18
-      },
+      "nutrition": { "calories": 240, "protein": 8, "carbs": 12, "fat": 18 },
       "createdAt": "2026-11-05T13:00:00.000Z"
     },
     {
@@ -282,36 +154,11 @@
       "cookTime": 30,
       "servings": 4,
       "ingredients": [
-        {
-          "name": "Red lentils",
-          "quantity": 250,
-          "unit": "g",
-          "category": "Pantry"
-        },
-        {
-          "name": "Onion",
-          "quantity": 1,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Carrot",
-          "quantity": 2,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Cumin",
-          "quantity": 1,
-          "unit": "tsp",
-          "category": "Spices"
-        },
-        {
-          "name": "Vegetable stock",
-          "quantity": 1,
-          "unit": "l",
-          "category": "Pantry"
-        }
+        { "name": "Red lentils", "quantity": 250, "unit": "g", "category": "Pantry" },
+        { "name": "Onion", "quantity": 1, "unit": "pcs", "category": "Produce" },
+        { "name": "Carrot", "quantity": 2, "unit": "pcs", "category": "Produce" },
+        { "name": "Cumin", "quantity": 1, "unit": "tsp", "category": "Spices" },
+        { "name": "Vegetable stock", "quantity": 1, "unit": "l", "category": "Pantry" }
       ],
       "steps": [
         "Chop the onion and carrots and cook them in a pot for 5 minutes.",
@@ -319,12 +166,7 @@
         "Simmer for 20 minutes until the lentils are soft.",
         "Blend until smooth and season to taste."
       ],
-      "nutrition": {
-        "calories": 260,
-        "protein": 15,
-        "carbs": 38,
-        "fat": 5
-      },
+      "nutrition": { "calories": 260, "protein": 15, "carbs": 38, "fat": 5 },
       "createdAt": "2026-11-06T18:45:00.000Z"
     },
     {
@@ -338,42 +180,17 @@
       "cookTime": 5,
       "servings": 1,
       "ingredients": [
-        {
-          "name": "Banana",
-          "quantity": 2,
-          "unit": "pcs",
-          "category": "Produce"
-        },
-        {
-          "name": "Milk",
-          "quantity": 250,
-          "unit": "ml",
-          "category": "Dairy"
-        },
-        {
-          "name": "Cocoa powder",
-          "quantity": 1,
-          "unit": "tbsp",
-          "category": "Pantry"
-        },
-        {
-          "name": "Honey",
-          "quantity": 1,
-          "unit": "tbsp",
-          "category": "Pantry"
-        }
+        { "name": "Banana", "quantity": 2, "unit": "pcs", "category": "Produce" },
+        { "name": "Milk", "quantity": 250, "unit": "ml", "category": "Dairy" },
+        { "name": "Cocoa powder", "quantity": 1, "unit": "tbsp", "category": "Pantry" },
+        { "name": "Honey", "quantity": 1, "unit": "tbsp", "category": "Pantry" }
       ],
       "steps": [
         "Peel the bananas and break them into pieces.",
         "Add everything to a blender.",
         "Blend until smooth and pour into a glass."
       ],
-      "nutrition": {
-        "calories": 290,
-        "protein": 8,
-        "carbs": 52,
-        "fat": 6
-      },
+      "nutrition": { "calories": 290, "protein": 8, "carbs": 52, "fat": 6 },
       "createdAt": "2026-11-07T09:00:00.000Z"
     },
     {

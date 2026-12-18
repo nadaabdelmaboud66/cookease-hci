@@ -2,14 +2,16 @@
   <a routerLink="/feed" class="back-link">&larr; Back to recipes</a>
 
   @if (isLoading) {
-    <p class="state-message">Loading recipe...</p>
-  } @else if (errorMessage) {
+    <div class="state-message">
+      <mat-spinner diameter="36" />
+      <p>Loading recipe...</p>
+    </div>  } @else if (errorMessage) {
     <p class="state-message error">{{ errorMessage }}</p>
   } @else {
     @if (recipe; as r) {
       <article>
         @if (r.image) {
-          <img class="hero" [src]="r.image" [alt]="r.title" />
+        <img class ="hero" [src]="r.image" [alt]="r.title" appImgFallback />
         }
 
         <div class="tags">
@@ -20,7 +22,12 @@
         <p class="description">{{ r.description }}</p>
 
         <div class="info">
-          <div><strong>{{ r.cookTime }}</strong><span>minutes</span></div>
+        <div>
+          <strong [appCookTimeBadge]="r.cookTime">
+            {{ r.cookTime | cookTime }}
+          </strong>
+          <span>cook time</span>
+        </div>
           <div><strong>{{ r.servings }}</strong><span>servings</span></div>
           <div><strong>{{ r.ingredients.length }}</strong><span>ingredients</span></div>
         </div>

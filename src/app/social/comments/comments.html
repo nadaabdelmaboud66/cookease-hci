@@ -20,7 +20,7 @@
     <li>
       <div class="head">
         <strong>{{ names[c.userId] || 'Unknown user' }}</strong>
-        <span class="time">{{c.createdAt|date:'short'}}</span>
+        <span class="time">{{ c.createdAt | timeAgo }}</span>
         @if (isMine(c)) {
           <button type="button" class="delete" (click)="remove(c)">Delete</button>
         }
