@@ -4,12 +4,13 @@ import { RecipeService } from '../../core/services/recipe';
 import { Recipe, RecipeFilters } from '../../core/models';
 import { SearchBarComponent } from '../../shared/search-bar/search-bar';
 import { RecipeCardComponent } from '../recipe-card/recipe-card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-feed',
   standalone: true,
-  imports: [RecipeCardComponent, SearchBarComponent],
+  imports: [RecipeCardComponent, SearchBarComponent, MatProgressSpinnerModule],
   templateUrl: './feed.html',
   styleUrl: './feed.css'
 })

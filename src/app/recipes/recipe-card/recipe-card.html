@@ -1,15 +1,15 @@
 <a class="card" [routerLink]="['/recipes', recipe.id]">
   @if (recipe.image) {
-    <img [src]="recipe.image" [alt]="recipe.title" />
+    <img appImgFallback [src]="recipe.image" [alt]="recipe.title" />
   } @else {
     <div class="no-image">No image</div>
   }
   <div class="body">
     <span class="cuisine">{{ recipe.cuisine }}</span>
     <h3>{{ recipe.title }}</h3>
-    <p class="description">{{ recipe.description }}</p>
+    <p class="description">{{ recipe.description | truncate:90 }}</p>
     <div class="meta">
-      <span>{{ recipe.cookTime }} min</span>
+      <span [appCookTimeBadge]="recipe.cookTime">{{ recipe.cookTime | cookTime }}</span>
       <span>{{ recipe.servings }} servings</span>
       <span>{{ recipe.nutrition.calories }} kcal</span>
     </div>

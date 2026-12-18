@@ -1,5 +1,4 @@
-import { DayMeals, Ingredient } from '../core/models';
-
+import { DayMeals, Ingredient, Recipe } from '../core/models';
 export interface ShoppingListItem {
   key: string;
   name: string;
@@ -33,6 +32,21 @@ export function getWeekDates(weekStart: string): string[] {
     date.setDate(monday.getDate() + index);
     return formatLocalDate(date);
   });
+}
+
+export function collectIngredients(
+  recipes: Recipe[],
+  plannedRecipeIds: unknown[]
+): Ingredient[] {
+  const byId = new Map(
+    recipes
+      .filter(recipe => recipe.id != null)
+      .map(recipe => [String(recipe.id), recipe])
+  );
+
+  return plannedRecipeIds.flatMap(
+    id => byId.get(String(id))?.ingredients ?? []
+  );
 }
 
 export function createEmptyMealPlanDays(weekStart: string): Record<string, DayMeals> {
