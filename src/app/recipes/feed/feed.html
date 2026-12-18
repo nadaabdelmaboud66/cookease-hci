@@ -7,7 +7,10 @@
   <app-search-bar [cuisines]="cuisines" (filtersChange)="onFiltersChange($event)" />
 
   @if (isLoading) {
-    <p class="state-message">Loading recipes...</p>
+    <div class="state-message">
+      <mat-spinner diameter="36" />
+      <p>Loading recipes...</p>
+    </div>
   } @else if (errorMessage) {
     <p class="state-message error">{{ errorMessage }}</p>
   } @else if (recipes.length === 0) {

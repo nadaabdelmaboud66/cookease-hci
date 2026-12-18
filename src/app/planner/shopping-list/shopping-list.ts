@@ -11,7 +11,8 @@ import {
   formatLocalDate,
   getWeekStart,
   parseLocalDate,
-  ShoppingListItem
+  ShoppingListItem,
+  collectIngredients
 } from '../planner-utils';
 
 @Component({
@@ -122,9 +123,7 @@ export class ShoppingListComponent implements OnInit {
           map(recipes => {
             const recipeIds = Object.values(plan.days || {})
               .flatMap(day => Object.values(day).flat());
-            const ingredients = recipes
-              .filter(recipe => recipe.id && recipeIds.includes(String(recipe.id)))
-              .flatMap(recipe => recipe.ingredients || []);
+            const ingredients = collectIngredients(recipes, recipeIds);
             return { plan, items: aggregateShoppingItems(ingredients) };
           })
         );
